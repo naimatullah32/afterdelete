@@ -1,0 +1,55 @@
+{
+  "name": "afterdelete",
+  "version": "0.1.0",
+  "description": "Find user data your app forgot to delete. Tests account deletion and GDPR erasure in Node.js and MongoDB apps.",
+  "type": "module",
+  "bin": {
+    "afterdelete": "src/cli.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/express-app/demo.js"
+  },
+  "keywords": [
+    "gdpr",
+    "account-deletion",
+    "delete-account",
+    "right-to-erasure",
+    "right-to-be-forgotten",
+    "data-deletion",
+    "user-data",
+    "privacy",
+    "compliance",
+    "mongodb",
+    "mongoose",
+    "nodejs",
+    "express",
+    "testing",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^7.0.0"
+  },
+  "devDependencies": {
+    "express": "^5.0.0"
+  },
+  "author": "Niamat Ullah (https://github.com/naimatullah32)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naimatullah32/afterdelete.git"
+  },
+  "homepage": "https://github.com/naimatullah32/afterdelete#readme",
+  "bugs": {
+    "url": "https://github.com/naimatullah32/afterdelete/issues"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+.afterdelete.json
+.env
+*.tgz

@@ -1,0 +1,22 @@
+name: Missed or wrong result
+description: afterdelete missed leftover data, reported the wrong thing, or crashed
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use made-up values. Never paste real personal data or a connection string with a password.
+  - type: textarea
+    id: stored
+    attributes: { label: What was stored, description: A made-up example document or file path }
+    validations: { required: true }
+  - type: textarea
+    id: reported
+    attributes: { label: What afterdelete reported }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Node.js and MongoDB versions }
