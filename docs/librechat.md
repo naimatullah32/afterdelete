@@ -2,7 +2,7 @@
 
 [LibreChat](https://github.com/danny-avila/LibreChat) is an open-source chat app built on Node.js and MongoDB. In 2025 a user [reported](https://github.com/danny-avila/LibreChat/issues/10540) that deleting an account left data behind. We ran the same test on the version from before that report and on the code from 24 December 2026.
 
-**Method:** start the real server, register an account through its API, create one item for each of nine features, run `afterdelete before`, delete the account through the API, then run `afterdelete after`.
+**Method:** start the real server, register an account through its API, create one item in each of seven features, run `afterdelete before`, delete the account through the API, then run `afterdelete after`.
 
 | Data | v0.8.0 | Commit 9470709 |
 | --- | --- | --- |
