@@ -191,7 +191,7 @@ The file that `before` saves contains the test account's details. Add `.afterdel
 
 ## How it works
 
-It finds the account by email and collects the values that identify the person: account id, email, name, phone and similar. Then it reads every document and file, before and after, looking for those values at any depth.
+It finds the account by email and collects the values that identify the person: account id, email, name, phone and similar, plus the file name of their profile photo. Then it reads every document and file, before and after, looking for those values at any depth.
 
 It only reads your database, and it never prints the values it finds.
 

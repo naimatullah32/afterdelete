@@ -66,6 +66,13 @@ test('finds a value split across two file chunks', async () => {
   const r = await scanFiles(dir, [{ kind: 'email', value: email }])
   assert.equal(r.found[0].documents, 1)
 })
+test('finds a profile photo whose name has no link to the account', async () => {
+  const file = '7qkbKkjkR45vo7lNZ6HAJjsy.png'
+  await db.collection('users').updateOne({ _id: user }, { $set: { avatar: `https://app.test/static/upload/${file}?v=2` } })
+  await writeFile(join(dir, file), 'image')
+  const r = await checkDeletion({ db, email, dirs: [dir], remove: async () => { await removeUser(); await db.collection('notes').deleteMany({ owner: user }) } })
+  assert.deepEqual(r.left.map((f) => [f.where, f.documents, f.fields[0].kind]), [[dir, 1, 'avatar file name']])
+})
 test('command line: before, delete, after', async () => {
   const mongo = `${url.replace(/\/$/, '')}/${name}`
   const b = await run(['before', '--mongo', mongo, '--email', email])

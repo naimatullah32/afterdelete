@@ -5,6 +5,14 @@ export { scanMongo, scanFiles, compare }
 
 const get = (doc, path) => path.split('.').reduce((v, k) => v?.[k], doc)
 const PROFILE_FIELDS = ['name', 'fullName', 'firstName', 'lastName', 'username', 'phone', 'phoneNumber', 'mobile', 'whatsapp', 'address']
+const FILE_FIELDS = ['avatar', 'avatarUrl', 'photo', 'photoUrl', 'picture', 'profilePicture', 'profileImage', 'image']
+
+/** The file name at the end of a path or URL, when it is distinctive enough to search for. */
+function uploadedFileName(value) {
+  if (typeof value !== 'string') return
+  const name = value.split(/[?#]/)[0].split(/[\\/]/).pop()
+  if (/\.[a-z0-9]{2,5}$/i.test(name) && name.length >= 12 && /\d/.test(name)) return name
+}
 
 /**
  * Finds the account by email and collects the values that identify this person.
@@ -32,6 +40,10 @@ export async function identify(db, { email, collection, emailField = 'email', ex
     if (typeof v !== 'string' && typeof v !== 'number') continue
     if (String(v).trim().length >= 6) identifiers.push({ kind: f, value: String(v).trim() })
     else if (String(v).trim()) skipped.push(f)
+  }
+  for (const f of FILE_FIELDS) {
+    const name = uploadedFileName(get(user, f))
+    if (name) identifiers.push({ kind: `${f} file name`, value: name })
   }
   for (const v of extra) identifiers.push({ kind: 'extra value', value: v })
   const seen = new Set()
